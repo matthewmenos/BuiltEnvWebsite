@@ -37,6 +37,7 @@ import AdminResearch from './pages/AdminResearch';
 import AdminGallery from './pages/AdminGallery';
 import AdminGalleryItems from './pages/AdminGalleryItems';
 import AdminGalleryAlbums from './pages/AdminGalleryAlbums';
+import AdminGalleryBulkUpload from './pages/AdminGalleryBulkUpload';
 import AdminNotices from './pages/AdminNotices';
 import AdminResourceFiles from './pages/AdminResourceFiles';
 import AdminAwards from './pages/AdminAwards';
@@ -277,6 +278,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <AdminGalleryAlbums />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="gallery/bulk-upload"
+              element={
+                <ProtectedRoute>
+                  <AdminGalleryBulkUpload />
                 </ProtectedRoute>
               }
             />

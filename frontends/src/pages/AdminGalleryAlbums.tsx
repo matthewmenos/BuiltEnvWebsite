@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Images, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/ThemeContext';
 import { useConfirm } from '../context/ConfirmContext';
 import { useToast } from '../context/ToastContext';
@@ -95,6 +95,9 @@ const AdminGalleryAlbums: React.FC = () => {
         <h2>All Albums</h2>
         <div className="section-actions">
           <Link to="/admin/gallery" className="btn btn-outline">Uploads Library</Link>
+          <Link to="/admin/gallery/bulk-upload" className="btn btn-outline">
+            <Images size={15} aria-hidden="true" /> Bulk Upload Photos
+          </Link>
           <Link to="/admin/gallery/albums/new" className="btn btn-primary">
             <Plus size={15} aria-hidden="true" /> Add New Album
           </Link>
@@ -153,6 +156,12 @@ const AdminGalleryAlbums: React.FC = () => {
                   </td>
                   <td>
                     <div className="table-actions">
+                      <Link
+                        to={`/admin/gallery/bulk-upload?albumId=${encodeURIComponent(item.id)}`}
+                        className="btn btn-sm btn-outline"
+                      >
+                        <Images size={13} aria-hidden="true" /> Add Photos
+                      </Link>
                       <Link to={`/admin/gallery/albums/${item.id}/edit`} className="btn btn-sm btn-outline">
                         <Pencil size={13} aria-hidden="true" /> Edit
                       </Link>

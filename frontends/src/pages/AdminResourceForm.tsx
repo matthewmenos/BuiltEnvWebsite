@@ -275,6 +275,9 @@ const AdminResourceForm: React.FC<{ resource: ResourceKey }> = ({ resource }) =>
   const { requestLeave } = useUnsavedChanges(dirty);
   const goToList = () => navigate(config.listPath);
   const guardedLeave = () => requestLeave(confirm, goToList);
+  const goToBulkUpload = () =>
+    navigate(`/admin/gallery/bulk-upload?albumId=${encodeURIComponent(id ?? '')}`);
+  const guardedBulkUpload = () => requestLeave(confirm, goToBulkUpload);
 
   const apiPath = `/api/admin/${resource}`;
 
@@ -347,6 +350,17 @@ const AdminResourceForm: React.FC<{ resource: ResourceKey }> = ({ resource }) =>
       </button>
       <h1 className='page-title'>{isNew ? `Add ${config.titleSingular}` : `Edit ${config.titleSingular}`}</h1>
       <p className='page-description'>{config.description}</p>
+      {resource === 'gallery-albums' && !isNew && id && (
+        <div className='section-actions' style={{ marginBottom: 16 }}>
+          <button
+            type='button'
+            onClick={guardedBulkUpload}
+            className='btn btn-outline'
+          >
+            Add Photos to This Album
+          </button>
+        </div>
+      )}
 
       {notFound && <div className='login-error'>No existing record was found for this id.</div>}
       {error && <div className='login-error'>{error}</div>}

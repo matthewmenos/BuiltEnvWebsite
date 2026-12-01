@@ -306,6 +306,33 @@ tr.row-dragging td { border-color: var(--color-accent, #c8102e); }
   font-size: 12px; color: var(--color-text-light); margin-top: 6px;
 }
 .form-hint svg { flex-shrink: 0; }
+.bulk-upload-list {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  max-height: 280px;
+  overflow: auto;
+}
+.bulk-upload-list > p { margin: 0 0 8px; font-weight: 600; }
+.bulk-upload-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+}
+.bulk-upload-row > span:first-child { overflow-wrap: anywhere; }
+.bulk-upload-row > svg { flex: 0 0 auto; }
+.bulk-upload-row > svg[aria-label="Uploaded"] { color: var(--color-success); }
+.bulk-upload-error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}
+.bulk-upload-error svg { flex: 0 0 auto; }
 .video-preview {
   position: relative;
   width: 100%;
